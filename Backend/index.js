@@ -1,6 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import employeesRouter from "./src/routes/employees.routes.js";
+import errorMiddleware from "./src/middlewares/errors.middlewares.js";
+import ApiError from "./src/utils/Api-error.js";
 // import { pool, db } from "./src/db/database.js";    => connection check done
 
 const PORT = process.env.PORT || 5000;
@@ -20,6 +22,9 @@ app.get("/", (req, res) => {
         message: "PayAssured API is running"
     });
 });
+
+app.use((req, res, next) => next(new ApiError(404, "Route not found")));
+app.use(errorMiddleware);
 
 
 //DB connection working
