@@ -1,11 +1,13 @@
 import "dotenv/config";
 import express from "express";
+// import { pool, db } from "./src/db/database.js";    => connection check done
 
 const PORT = process.env.PORT || 5000;
-
-console.log(process.env.DATABASE_URL);
+// console.log(process.env.DATABASE_URL);          => loading the env var check
 
 const app = express();
+
+//middlewares
 app.use(express.json());
 
 
@@ -18,6 +20,14 @@ app.get("/", (req, res) => {
 });
 
 
+//DB connection working
+// pool.query("SELECT NOW()")
+// .then((result) => {
+//     console.log("Database connection successful", result.rows[0]);
+// })
+// .catch((err) => {
+//     console.error("Error connecting to the database", err);
+// });
 
 
 app.listen(PORT, () => {
