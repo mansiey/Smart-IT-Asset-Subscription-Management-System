@@ -1,6 +1,9 @@
+import "dotenv/config";
 import express from "express";
 
 const PORT = process.env.PORT || 5000;
+
+console.log(process.env.DATABASE_URL);
 
 const app = express();
 app.use(express.json());
