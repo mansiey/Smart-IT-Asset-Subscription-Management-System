@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import employeesRouter from "./src/routes/employees.routes.js";
 // import { pool, db } from "./src/db/database.js";    => connection check done
 
 const PORT = process.env.PORT || 5000;
@@ -9,6 +10,7 @@ const app = express();
 
 //middlewares
 app.use(express.json());
+app.use("/employees", employeesRouter);
 
 
 //Routes
