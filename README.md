@@ -27,6 +27,7 @@ More detail lives in [`Backend/README.md`](Backend/README.md) and [`Frontend/REA
 PayAssured/
 ├── Backend/          Express API, Drizzle schema and migrations
 ├── Frontend/         React + Vite UI
+├── Screenshots/      UI captures
 └── README.md         This file
 ```
 
@@ -132,6 +133,30 @@ Do not commit real credentials.
 
 JSON shape: `{ "success": true|false, "message": "...", "data": ... }`.
 
+## Screenshots
+
+Images are in [`Screenshots/`](Screenshots/).
+
+### Technology Management Dashboard
+
+![Technology Management Dashboard](Screenshots/Screenshot%202026-12-16%20135559.png)
+
+### Employee Management
+
+![Employee Management](Screenshots/Screenshot%202026-12-16%20135626.png)
+
+### IT Asset List
+
+![IT Asset List](Screenshots/Screenshot%202026-12-16%20135753.png)
+
+### Register IT Asset
+
+![Register IT Asset](Screenshots/Screenshot%202026-12-16%20135655.png)
+
+### Subscription List
+
+![Subscription List](Screenshots/Screenshot%202026-12-16%20135805.png)
+
 ## Business logic
 
 **Employees**
@@ -169,7 +194,7 @@ JSON shape: `{ "success": true|false, "message": "...", "data": ... }`.
 
 - No login or roles yet (APIs are open on the local network).
 - Express CORS is not configured; local UI uses the Vite proxy.
-- No automated seed file or screenshot pack in the repo yet.
+- No automated seed file in the repo yet.
 - No automated test suite.
 
 ## Planned product upgrades
