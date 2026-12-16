@@ -4,6 +4,9 @@ import EmployeesPage from './pages/EmployeesPage';
 import AssetsListPage from './pages/AssetsListPage';
 import AssetCreatePage from './pages/AssetCreatePage';
 import AssetDetailPage from './pages/AssetDetailPage';
+import SubscriptionsListPage from './pages/SubscriptionsListPage';
+import SubscriptionCreatePage from './pages/SubscriptionCreatePage';
+import SubscriptionDetailPage from './pages/SubscriptionDetailPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 
 function App() {
@@ -24,15 +27,9 @@ function App() {
           <Route path="/assets" element={<AssetsListPage />} />
           <Route path="/assets/new" element={<AssetCreatePage />} />
           <Route path="/assets/:id" element={<AssetDetailPage />} />
-          <Route
-            path="/subscriptions"
-            element={
-              <PlaceholderPage
-                title="Subscriptions"
-                note="Subscription module will be added after assets."
-              />
-            }
-          />
+          <Route path="/subscriptions" element={<SubscriptionsListPage />} />
+          <Route path="/subscriptions/new" element={<SubscriptionCreatePage />} />
+          <Route path="/subscriptions/:id" element={<SubscriptionDetailPage />} />
           <Route path="*" element={<Navigate to="/employees" replace />} />
         </Route>
       </Routes>

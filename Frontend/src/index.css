@@ -218,6 +218,10 @@ button.secondary {
   color: var(--success);
 }
 
+.low-utilization {
+  background: #fff7ed;
+}
+
 .table-wrap {
   overflow-x: auto;
 }

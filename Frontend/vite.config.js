@@ -21,6 +21,14 @@ export default defineConfig({
           }
         },
       },
+      '/subscriptions': {
+        target: 'http://localhost:5000',
+        bypass(req) {
+          if (req.headers.accept?.includes('text/html')) {
+            return '/index.html'
+          }
+        },
+      },
     },
   },
 })
