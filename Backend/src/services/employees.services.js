@@ -1,6 +1,6 @@
 import { db } from "./../db/database.js";
 import { employeesTable } from "./../db/schema.js";
-import { eq } from "drizzle-orm";
+import { eq, ilike } from "drizzle-orm";
 import ApiError from "./../utils/Api-error.js";
 
 const ALLOWED_FIELDS = [
@@ -92,7 +92,7 @@ const getEmployees = async (department) => {
         return db
             .select()
             .from(employeesTable)
-            .where(eq(employeesTable.department, department));
+            .where(ilike(employeesTable.department, department));
     }
 
     return db.select().from(employeesTable);
