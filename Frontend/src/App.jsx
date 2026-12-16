@@ -7,22 +7,14 @@ import AssetDetailPage from './pages/AssetDetailPage';
 import SubscriptionsListPage from './pages/SubscriptionsListPage';
 import SubscriptionCreatePage from './pages/SubscriptionCreatePage';
 import SubscriptionDetailPage from './pages/SubscriptionDetailPage';
-import PlaceholderPage from './pages/PlaceholderPage';
+import DashboardPage from './pages/DashboardPage';
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<AppLayout />}>
-          <Route
-            path="/"
-            element={
-              <PlaceholderPage
-                title="Dashboard"
-                note="Dashboard will be added after assets and subscriptions."
-              />
-            }
-          />
+          <Route path="/" element={<DashboardPage />} />
           <Route path="/employees" element={<EmployeesPage />} />
           <Route path="/assets" element={<AssetsListPage />} />
           <Route path="/assets/new" element={<AssetCreatePage />} />
