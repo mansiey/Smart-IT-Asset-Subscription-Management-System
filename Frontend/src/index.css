@@ -120,10 +120,47 @@ button {
 }
 
 input,
-select {
+select,
+textarea {
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.form-narrow {
+  max-width: 520px;
+}
+
+.content a {
+  color: var(--accent);
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  background: #e5e7eb;
+  color: var(--text);
+}
+
+.button-link.primary {
+  background: var(--accent);
+  color: #fff;
 }
 
 .actions,
