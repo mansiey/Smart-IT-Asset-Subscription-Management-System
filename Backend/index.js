@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import employeesRouter from "./src/routes/employees.routes.js";
+import assetsRouter from "./src/routes/assets.routes.js";
 import errorMiddleware from "./src/middlewares/errors.middlewares.js";
 import ApiError from "./src/utils/Api-error.js";
 // import { pool, db } from "./src/db/database.js";    => connection check done
@@ -13,6 +14,7 @@ const app = express();
 //middlewares
 app.use(express.json());
 app.use("/employees", employeesRouter);
+app.use("/assets", assetsRouter);
 
 
 //Routes
