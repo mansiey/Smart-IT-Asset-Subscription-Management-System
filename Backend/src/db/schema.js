@@ -1,4 +1,4 @@
-import { pgTable, serial, varchar, timestamp, pgEnum, date, decimal, integer, text, index } from "drizzle-orm/pg-core";
+import { pgTable, serial, varchar, timestamp, pgEnum, date, decimal, integer, text, index, boolean } from "drizzle-orm/pg-core";
 
 export const employmentStatusEnum = pgEnum("employment_status", [
     "Active",
@@ -20,6 +20,30 @@ export const assetStatusEnum = pgEnum("asset_status", [
     "Assigned",
     "Under Maintenance",
     "Retired",
+]);
+
+export const subscriptionCategoryEnum = pgEnum("subscription_category", [
+    "Productivity Software",
+    "Cloud Infrastructure",
+    "Artificial Intelligence",
+    "Developer Tools",
+    "Security",
+    "Domain and Hosting",
+    "Communication",
+    "Other",
+]);
+
+export const billingCycleEnum = pgEnum("billing_cycle", [
+    "Monthly",
+    "Quarterly",
+    "Half-Yearly",
+    "Yearly",
+]);
+
+export const subscriptionStatusEnum = pgEnum("subscription_status", [
+    "Active",
+    "Expired",
+    "Cancelled",
 ]);
 
 export const employeesTable = pgTable('employees', {
@@ -53,4 +77,27 @@ export const assetsTable = pgTable('assets', {
     index('assets_category_idx').on(table.asset_category),
     index('assets_status_idx').on(table.asset_status),
     index('assets_assigned_employee_idx').on(table.assigned_employee_id),
+]));
+
+export const subscriptionsTable = pgTable('subscriptions', {
+    id: serial('id').primaryKey(),
+    subscription_name: varchar('subscription_name', { length: 255 }).notNull(),
+    service_provider: varchar('service_provider', { length: 255 }).notNull(),
+    subscription_category: subscriptionCategoryEnum('subscription_category').notNull(),
+    subscription_cost: decimal('subscription_cost', { precision: 12, scale: 2 }).notNull(),
+    billing_cycle: billingCycleEnum('billing_cycle').notNull(),
+    subscription_start_date: date('subscription_start_date').notNull(),
+    next_renewal_date: date('next_renewal_date').notNull(),
+    total_licenses: integer('total_licenses').notNull(),
+    used_licenses: integer('used_licenses').notNull(),
+    subscription_status: subscriptionStatusEnum('subscription_status').default('Active').notNull(),
+    auto_renewal: boolean('auto_renewal').default(false).notNull(),
+    notes: text('notes'),
+    created_at: timestamp('created_at').notNull().defaultNow(),
+    updated_at: timestamp('updated_at').notNull().defaultNow().$onUpdate(() => new Date()),
+}, (table) => ([
+    index('subscriptions_status_idx').on(table.subscription_status),
+    index('subscriptions_billing_cycle_idx').on(table.billing_cycle),
+    index('subscriptions_category_idx').on(table.subscription_category),
+    index('subscriptions_next_renewal_idx').on(table.next_renewal_date),
 ]));
