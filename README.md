@@ -48,7 +48,7 @@ Then set up the backend and frontend as below (or follow the folder READMEs).
 ## Database creation and configuration
 
 1. Create a PostgreSQL database.
-2. Copy environment variables into `Backend/.env` (see Environment variables).
+2. In `Backend/.env`, set `DATABASE_URL` (and `PORT` if you do not want `5000`). See Environment variable configuration.
 3. From `Backend/`:
 
 ```bash
@@ -69,7 +69,6 @@ There is no seed script yet. After the API is running, add records through the U
 ```bash
 cd Backend
 npm install
-# create Backend/.env with DATABASE_URL and optional PORT
 npm run db:migrate
 npm run dev
 ```
@@ -97,7 +96,7 @@ Vite proxies `/employees`, `/assets`, `/subscriptions`, and `/dashboard` to the 
 | `DATABASE_URL` | PostgreSQL connection string |
 | `PORT` | API port (default `5000`) |
 
-Do not commit real credentials. The frontend has no required env vars in local development.
+Do not commit real credentials.
 
 ## API endpoints
 
@@ -134,6 +133,14 @@ Do not commit real credentials. The frontend has no required env vars in local d
 JSON shape: `{ "success": true|false, "message": "...", "data": ... }`.
 
 ## Business logic
+
+**Employees**
+
+- Required fields: employee ID, name, email, department. Employment status is `Active` or `Inactive` (`Active` if omitted on create).
+- `employee_id` and `email` must be unique.
+- Department filter on the list is case-insensitive.
+- Get and update use the business `employee_id` in the URL, not the numeric primary key.
+- Only **Active** employees can receive new IT asset assignments.
 
 **Assets**
 
